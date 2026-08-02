@@ -1,5 +1,5 @@
 /* Bump CACHE whenever you change index.html so phones pick up the new version. */
-const CACHE = 'kitchen-v2';
+const CACHE = 'kitchen-v5';
 const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

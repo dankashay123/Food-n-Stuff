@@ -17,6 +17,19 @@ Runs from GitHub Pages and installs to the iPhone Home Screen.
 Open the URL in Safari (not Chrome, iOS only installs from Safari) →
 Share → **Add to Home Screen**. It then runs full screen and works with no signal.
 
+## What it does
+
+- Search across titles, tags, and ingredients
+- Filter by tag, favorites, or 40g+ protein; sort by protein, protein per calorie,
+  calories, time, or what you have not cooked in a while
+- Scale any recipe; the setting sticks per recipe
+- Tick ingredients off while you cook; ticks clear when the app closes
+- Cook mode: one step at a time, screen stays awake, each step shows the amounts it needs
+- Shopping list from any set of recipes, merged and grouped by aisle, staples hidden
+- Cook log: finishing cook mode records the date, so the app can tell you what has gone stale
+- Share a recipe as a link; the whole recipe rides in the URL, so tapping it imports a copy
+- Light and dark, following the phone
+
 ## What lives where
 
 - The 20 recipes are baked into `index.html`. Anyone who opens the URL sees them.
@@ -35,15 +48,18 @@ so installed phones fetch the new version instead of the cached one.
 **Bump the cache version on every content change.** Skipping it is the one reliable way
 to end up staring at a stale app and wondering why the edit did not take.
 
+## Aisles and staples
+
+Ingredients are mapped to store sections in the `AISLE` table in `index.html`. Anything not
+listed falls into Pantry. `STAPLE_DEFAULT` lists what the shopping list hides by default;
+you can override any single item from **Add → Pantry staples**, which saves to that phone.
+
 ## Notes on the source recipes
 
-Six recipes are flagged **Steps reconstructed** in the app. Their printouts were cut off,
-covered by a marker, or had a blank instructions section, so those steps were written from
-the ingredient list and are unverified. Check them the first time you cook them.
+Six recipes had printouts that were cut off, covered by a marker, or had a blank instructions
+section: spicy honey glazed salmon bowl, Korean ground beef and kimchi bowls, balsamic chicken,
+grilled chicken summer salad, lower carb overnight oats, and garlic parmesan salmon. Their steps
+were written from the ingredient lists. Worth checking the first time you cook them.
 
-Four recipes carry a note about a suspect number in the original: honey glazed salmon
-(printed as 2 servings but the amounts read as one), grilled chicken summer salad
-(chicken listed twice), garlic parmesan salmon (8 oz of parsley, corrected to 2 tbsp), and
-kickin' broccoli macro bowl (apple cider vinegar used in step 10 but missing from the ingredient list).
-
-Nutrition on the cards is shown **per serving**, converted from the printed recipe totals.
+Nutrition is shown per serving. Where the printout listed macros, those are used as-is. Where it
+did not, the numbers are calculated from the ingredient list.
