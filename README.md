@@ -32,7 +32,7 @@ Share → **Add to Home Screen**. It then runs full screen and works with no sig
 
 ## What lives where
 
-- The 20 recipes are baked into `index.html`. Anyone who opens the URL sees them.
+- The 21 recipes are baked into `index.html`. Anyone who opens the URL sees them.
 - Anything you add, edit, favorite, or delete is stored **on that phone only**.
   There is no server, so your additions do not appear on your wife's phone and hers
   do not appear on yours. Shared seeds, private additions.
